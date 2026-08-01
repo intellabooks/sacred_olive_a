@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacred Olive Counseling · Weatherford, Texas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --olive:#5C6B45; --deep:#3B4630; --cream:#FCFAF5; --bark:#54493C;
+    --gold:#B99A45; --ink:#33302A; --muted:#8A8478; --line:#ECE7DA; --sage:#F1F2E8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Mulish',-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:16px;font-weight:300}
+  b,strong{font-weight:600}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;background:rgba(252,250,245,.95);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid var(--line)}
+  .navin{max-width:980px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;color:var(--deep);cursor:pointer;letter-spacing:.02em}
+  .navlinks{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+  .navlinks a{font-size:13.5px;color:var(--bark);text-decoration:none;cursor:pointer;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:.15s}
+  .navlinks a:hover{color:var(--deep)}
+  .navlinks a.on{color:var(--deep);border-bottom-color:var(--gold)}
+
+  .page{display:none;padding-bottom:80px}
+  .page.show{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  header.hero{text-align:center;padding:78px 18px 8px}
+  .kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--deep);font-size:clamp(34px,5.6vw,54px);line-height:1.12;margin:18px 0 14px}
+  .sub{color:var(--muted);font-size:17px;max-width:520px;margin:0 auto;font-weight:300}
+
+  .btnrow{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:14px 30px;border-radius:99px;cursor:pointer;transition:.18s;background:var(--deep);color:#fff;letter-spacing:.02em}
+  .btn:hover{background:var(--olive)}
+  .quiet{font-size:14px;color:var(--olive);font-weight:600;cursor:pointer;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
+  .quiet:hover{color:var(--deep)}
+
+  /* photo placeholders — swap for real photos in Squarespace */
+  .ph{background:var(--sage);border:1.5px dashed #C9C4A9;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#9A9478;overflow:hidden}
+  .ph .phin{padding:20px}
+  .ph .cam{font-size:22px;display:block;margin-bottom:6px;opacity:.7}
+  .ph span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .ph em{display:block;font-style:normal;font-size:12.5px;margin-top:4px;opacity:.8}
+  .ph.wide{max-width:860px;margin:44px auto 0;aspect-ratio:21/9}
+  .ph.tall{aspect-ratio:4/5;border-radius:50% 50% 46% 54%/ 52% 48% 52% 48%}
+  .ph.mid{aspect-ratio:16/9;margin:26px 0}
+
+  .verse{margin:40px auto 0;max-width:480px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18.5px;color:var(--olive);line-height:1.55}
+  .verse small{display:block;margin-top:7px;font-family:'Mulish',sans-serif;font-style:normal;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  .welcome{max-width:600px;margin:64px auto 0;text-align:center;font-size:17px;color:var(--bark)}
+  .welcome b{color:var(--deep)}
+
+  h2.section{font-family:'Cormorant Garamond',serif;color:var(--deep);font-size:30px;font-weight:500;margin:80px 0 8px;text-align:center}
+  .section-note{font-size:14.5px;color:var(--muted);margin:0 auto 30px;text-align:center;max-width:480px}
+
+  /* click-in-able rows */
+  .acc{max-width:680px;margin:0 auto;border-top:1px solid var(--line)}
+  .acc details{border-bottom:1px solid var(--line)}
+  .acc summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:20px 6px;transition:.15s}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:hover{background:#faf8f0}
+  .acc summary .t{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--deep);font-weight:600}
+  .acc summary .d{font-size:13.5px;color:var(--muted);margin-left:auto;text-align:right;max-width:46%}
+  .acc summary .plus{color:var(--gold);font-weight:700;font-size:18px;flex:none;width:16px}
+  .acc details[open] summary .plus{transform:rotate(45deg)}
+  .acc .body{padding:2px 6px 24px 36px;font-size:15px;color:var(--ink)}
+  .acc .body p{margin-bottom:12px;max-width:600px}
+  .acc .body ul{margin:0 0 12px 20px}
+  .acc .body li{margin-bottom:6px;font-size:14.5px}
+  .acc .body a{color:var(--olive);font-weight:600}
+  .acc .body .go{font-size:13.5px;font-weight:700;color:var(--olive);cursor:pointer}
+  .acc .body .go:hover{color:var(--deep)}
+
+  blockquote.q{max-width:560px;margin:72px auto;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;color:var(--bark);line-height:1.5;font-weight:500}
+  blockquote.q footer{margin-top:10px;font-family:'Mulish',sans-serif;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  .duo{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center;max-width:760px;margin:30px auto 0}
+  @media(max-width:640px){.duo{grid-template-columns:1fr;gap:24px}}
+  .duo h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--deep);font-weight:600;margin-bottom:10px}
+  .duo p{font-size:15.5px;color:var(--ink);margin-bottom:14px}
+
+  /* prose pages */
+  .prose{max-width:660px;margin:0 auto}
+  .prose h2{font-family:'Cormorant Garamond',serif;color:var(--deep);font-size:26px;font-weight:600;margin:44px 0 10px}
+  .prose p{margin-bottom:14px;font-size:15.5px}
+  .prose ul{margin:0 0 16px 20px}
+  .prose li{margin-bottom:7px;font-size:15px}
+  .prose a{color:var(--olive);font-weight:600}
+  .callout{background:var(--sage);border-radius:14px;padding:18px 22px;margin:22px 0;font-size:14.5px}
+  .callout b{color:var(--deep)}
+
+  table.fees{width:100%;border-collapse:collapse;margin:16px 0 26px}
+  table.fees th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 4px;text-align:left;font-weight:700;border-bottom:1px solid var(--line)}
+  table.fees td{padding:13px 4px;border-bottom:1px solid var(--line);font-size:15px}
+  table.fees td b{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--deep)}
+
+  .legal{max-width:720px;margin:0 auto;font-size:14.5px}
+  .legal h2{font-family:'Cormorant Garamond',serif;color:var(--deep);font-size:23px;font-weight:600;margin:34px 0 10px}
+  .legal h3{font-size:14.5px;color:var(--olive);font-weight:700;margin:22px 0 6px}
+  .legal p{margin-bottom:12px}
+  .legal ul{margin:0 0 14px 22px}
+  .legal li{margin-bottom:6px}
+  .legal .caps{font-weight:700;color:var(--bark);letter-spacing:.02em}
+  .legal a{color:var(--olive);font-weight:600;word-break:break-word}
+  .legal .btnrow .btn{background:transparent;color:var(--deep);border:1.5px solid var(--deep)}
+  .notice{background:#FBF3E4;border-radius:14px;padding:16px 20px;margin:20px 0;font-size:14.5px}
+
+  .contactgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:30px 0}
+  .cbox{text-align:center;padding:26px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .cbox .lbl{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+  .cbox .val{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--deep);font-weight:600;line-height:1.35}
+  .cbox .val a{color:var(--deep);text-decoration:none}
+  .cbox p{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  .crisis{background:#F8EFEA;border-radius:16px;padding:24px 26px;margin:34px 0}
+  .crisis h3{font-family:'Cormorant Garamond',serif;color:#7A4A35;font-size:21px;margin-bottom:8px;font-weight:600}
+  .crisis p{font-size:14px;color:#5c4638;margin-bottom:8px}
+
+  footer.site{border-top:1px solid var(--line);margin-top:30px;padding:50px 24px 58px;text-align:center;background:var(--sage)}
+  footer.site .mission{max-width:620px;margin:0 auto 16px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--deep);line-height:1.55}
+  footer.site .fine{font-size:12.5px;color:var(--muted)}
+  footer.site .fine a{color:var(--olive);cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <div class="brand" onclick="go('home')">Sacred Olive Counseling</div>
+    <div class="navlinks">
+      <a data-p="home" onclick="go('home')" class="on">Home</a>
+      <a data-p="about" onclick="go('about')">About</a>
+      <a data-p="services" onclick="go('services')">Services</a>
+      <a data-p="rates" onclick="go('rates')">Rates</a>
+      <a data-p="contact" onclick="go('contact')">Contact</a>
+      <a data-p="policies" onclick="go('policies')">Policies</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<section class="page show" id="home">
+  <header class="hero">
+    <div class="kicker">Counseling on seven peaceful acres · Weatherford, Texas</div>
+    <h1>A safe place to slow down,<br>breathe, and heal.</h1>
+    <p class="sub">For children, teens, adults, veterans, and couples. You set the course — we help with the sails.</p>
+    <div class="btnrow">
+      <a class="btn" onclick="go('contact')">Free consultation</a>
+      <span class="quiet" onclick="go('services')">See how we work →</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="ph wide"><div class="phin"><span class="cam">📷</span><span>Photo</span><em>The land at golden hour — porch, pasture, and Declan at the fence</em></div></div>
+
+    <div class="verse">"Then the dove returned to him in the evening, and behold, in her mouth was a freshly plucked olive leaf."<small>Genesis 8:11 · after the storm, the first sign of healing ground</small></div>
+
+    <p class="welcome">We believe healing happens through relationships — within families, within oneself, and within the natural world — and that deep and lasting healing flows from intimacy with Jesus. <b>Whatever brings you here, you are welcome exactly as you are.</b></p>
+
+    <h2 class="section">Ways we walk together</h2>
+    <p class="section-note">Tap any one to peek inside. Every path is tailored to you.</p>
+    <div class="acc">
+      <details>
+        <summary><span class="plus">+</span><span class="t">Equine‑Assisted Counseling</span><span class="d">therapy alongside a horse</span></summary>
+        <div class="body"><p>A horse is a partner in the session — never a tool. Their calm, honest presence helps a nervous system finally exhale, and their feedback gently shows us patterns in our thoughts and feelings.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Play Therapy &amp; AutPlay®</span><span class="d">for children — parents included</span></summary>
+        <div class="body"><p>Toys are children's words and play is their language. A safe, proven way for kids to work through big feelings — including specialized support for autism, ADHD, and sensory differences.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Christian Couple Counseling</span><span class="d">for marriages stuck in a cycle</span></summary>
+        <div class="body"><p>Rebuilding emotional and spiritual intimacy, with your faith honored at the center of the work.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Trauma‑Informed Counseling</span><span class="d">safety first, at your pace</span></summary>
+        <div class="body"><p>Not "what's wrong with you" — "what happened to you." Care that rebuilds safety, trust, and a sense of wholeness, one manageable step at a time.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Expressive Arts Therapy</span><span class="d">when words aren't enough</span></summary>
+        <div class="body"><p>Drawing, movement, music, sand tray — a gentle doorway to what talking alone can't reach.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Faith‑Based Counseling</span><span class="d">always by your invitation</span></summary>
+        <div class="body"><p>Clinical care with Scripture, prayer, and the presence of Jesus woven in — honoring your own faith journey, never imposing.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">CBT, Family &amp; Teen Counseling</span><span class="d">practical, proven tools</span></summary>
+        <div class="body"><p>Cognitive Behavioral Therapy, family therapy, and skills-based support for adolescents — structured help for anxiety, depression, and life's hard seasons.</p><span class="go" onclick="go('services')">Read more on the Services page →</span></div>
+      </details>
+    </div>
+
+    <blockquote class="q">"There is something about the outside of a horse that is good for the inside of a man."<footer>Winston Churchill</footer></blockquote>
+
+    <div class="duo">
+      <div class="ph tall"><div class="phin"><span class="cam">📷</span><span>Photo</span><em>Brittany (with Declan)</em></div></div>
+      <div>
+        <div class="kicker">Your counselor</div>
+        <h3>Brittany Briswalter, MS, LPC</h3>
+        <p>Holistic counseling for mind, body, and spirit — on seven acres where sessions might mean visiting Declan the horse, sitting on the porch, or a cozy traditional office. Whatever feels most comfortable for you.</p>
+        <span class="quiet" onclick="go('about')">Meet Brittany →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="page" id="about">
+  <header class="hero">
+    <div class="kicker">About</div>
+    <h1>Meet Brittany</h1>
+    <p class="sub">Brittany Briswalter, MS, LPC · Founder of Sacred Olive Counseling</p>
+  </header>
+  <div class="wrap prose">
+    <div class="ph mid"><div class="phin"><span class="cam">📷</span><span>Photo</span><em>Brittany — porch portrait, warm and natural</em></div></div>
+    <p>I'm a Licensed Professional Counselor who believes in a holistic approach — mind, body, and spirit together. My aim is to help you overcome life's challenges and reach your fullest potential by exploring the deeper meaning and purpose in your life, in a safe and open space with room for your beliefs and values.</p>
+    <p>I love working with children, teens, adults, veterans, and couples, and I tailor my approach to each person. Outside of work you'll find me horseback riding, spending time with my pups, serving in my church's Youth Ministry, and staying active with CrossFit — and I bring that energy into every session.</p>
+    <p><b>What to expect:</b> on our seven acres, we may be visiting my horse Declan, sitting on the porch, or meeting in a more traditional office — whatever feels most comfortable for you. You are the captain of your journey; I'm simply here to help with the sails.</p>
+
+    <h2>Credentials</h2>
+    <ul>
+      <li>Master of Science in Rehabilitation Counseling — University of North Texas, 2021</li>
+      <li>Licensed Professional Counselor — Texas License #87345 · <a href="https://www.bhec.texas.gov/verify-a-license/index.html" target="_blank" rel="noopener">verify a license</a></li>
+      <li>Trained in play therapy, vocational counseling, animal-assisted &amp; equine-assisted therapies, expressive arts, and trauma-informed care</li>
+    </ul>
+
+    <blockquote class="q">"Self-compassion is simply giving the same kindness to ourselves that we would give to others."<footer>Christopher Germer</footer></blockquote>
+
+    <div class="btnrow"><a class="btn" onclick="go('contact')">Start a conversation</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="page" id="services">
+  <header class="hero">
+    <div class="kicker">Services</div>
+    <h1>How we work together</h1>
+    <p class="sub">Tap any approach to read more. Not sure which fits? That's what the free consultation is for.</p>
+  </header>
+  <div class="wrap">
+    <div class="acc" style="max-width:720px">
+      <details>
+        <summary><span class="plus">+</span><span class="t">Equine‑Assisted Counseling</span><span class="d">with Declan, on the land</span></summary>
+        <div class="body">
+          <p>Equine‑Assisted Counseling blends evidence-based therapy with the healing presence of a relational being who is a <em>partner</em> in the session — not used as a tool. The focus is on your clinical goals, not horsemanship: the meaningful ways interaction with a horse can reflect your inner world and open space for healing.</p>
+          <p>Creation tends to calm the body, soften the heart, and make room for deeper awareness. Many clients experience a sense of peace in the presence of a horse, as if their nervous system can finally exhale. Because horses are so attuned to our emotions and body language, their responses offer gentle, honest feedback about patterns in our thoughts, feelings, and behaviors.</p>
+          <p>Some sessions are quiet and hands-on; others blend activity with conversation. At times the work may feel stretching — horses can surface frustration, vulnerability, or hesitation. These moments are not obstacles; they are invitations.</p>
+          <p style="font-size:13px;color:var(--muted)">Horses are large, powerful animals and working with them carries inherent risk — our <a onclick="go('consent')" style="cursor:pointer;color:var(--olive);font-weight:600">Informed Consent</a> covers safety in full.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Play Therapy</span><span class="d">a child's natural language</span></summary>
+        <div class="body">
+          <p>"Toys are children's words and play is their language" (Garry Landreth). Trained play therapists use the therapeutic powers of play to help children prevent or resolve difficulties and grow — becoming more responsible for behaviors, finding creative solutions, learning to express emotion, and building empathy, social skills, and confidence.</p>
+          <p>Curious how it works? Visit the <a href="https://www.a4pt.org/page/ParentsCornerHomePag" target="_blank" rel="noopener">Association for Play Therapy's Parents' Corner</a>, or ask us anything in a free consultation.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">AutPlay® Therapy</span><span class="d">autism, ADHD &amp; sensory differences</span></summary>
+        <div class="body">
+          <p>An integrative, play-based family therapy approach created by Dr. Robert Jason Grant for children and adolescents with autism, ADHD, social anxiety, sensory differences, and physical disabilities — supporting emotional regulation, social connection, play skills, and attachment.</p>
+          <p>Parents are a key part: we teach you the same techniques to use at home, so the work keeps growing between sessions. Intake screeners can also help you decide whether to pursue an ASD assessment, with referrals provided. More at <a href="https://autplaytherapy.com/about-autplay-therapy/for-parents/" target="_blank" rel="noopener">autplaytherapy.com</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Child &amp; Adolescent Counseling</span><span class="d">a clear, gentle process</span></summary>
+        <div class="body">
+          <p>A safe space for kids and teens to work through big emotions — drawing on play therapy, CBT, and DBT skills (mindfulness, distress tolerance, emotion regulation, healthy communication) depending on age and need.</p>
+          <p><b>How it unfolds:</b> parent intake first · assessment and rapport-building (sessions 2–6) · a parent meeting for recommendations (session 7) · the treatment plan with parent check-ins every 6–8 weeks · three gentle closure sessions once goals are met.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Christian Couple Counseling</span><span class="d">faith at the center</span></summary>
+        <div class="body">
+          <p>Stuck in the same cycle, the same arguments resurfacing night after night? Marriage is both a blessing and a challenge — and you don't have to navigate it alone. If you're seeking a counselor who honors and prioritizes your faith, you're in the right place.</p>
+          <p>Together we identify what's blocking closeness — communication patterns, emotional expression styles, the way each partner operates — and build healthier pathways to connection and conflict resolution. Emotional and spiritual intimacy form the foundation of a resilient marriage.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Cognitive Behavioral Therapy</span><span class="d">practical &amp; proven</span></summary>
+        <div class="body">
+          <p>A short-term, problem-focused approach built on a simple truth: it's our <em>perception</em> of events, more than the events themselves, that shapes how we feel and act. CBT helps untangle beliefs, thoughts, and feelings — and frees you from unhelpful patterns.</p>
+          <p>Helpful for depression, anxiety, panic, phobias, OCD, PTSD, anger, and more — using journaling, challenging unhelpful beliefs, relaxation, and mindfulness in structured, productive sessions.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Expressive Arts Therapy</span><span class="d">a doorway beyond words</span></summary>
+        <div class="body">
+          <p>Drawing, painting, movement, music, writing, sand tray — creative processes that let you externalize what's hard to say. Especially for trauma, the arts offer a safe, non-verbal doorway: working at your own pace, using metaphor when direct language feels too vulnerable, and rebuilding a sense of agency without retelling the story too quickly.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Trauma‑Informed Counseling</span><span class="d">"what happened to you?"</span></summary>
+        <div class="body">
+          <p>Trauma-informed care recognizes how past experiences — big events or long-term stress — shape how you think, feel, and respond today. It prioritizes safety, trust, empowerment, and collaboration, at a pace that feels manageable, drawing on grounding skills, mindfulness, expressive arts, somatic awareness, and attachment-focused work.</p>
+          <p>The goal is never to force a story — it's to create space for healing, integration, and a renewed sense of wholeness.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Faith‑Based Counseling</span><span class="d">upon request, at your pace</span></summary>
+        <div class="body">
+          <p>Clinical counseling with the wisdom, comfort, and guidance found in a relationship with Jesus. We may explore how Scripture, prayer, and spiritual practices bring peace and direction; process wounds that shape your view of God, self, or others; and invite spiritual intimacy into emotional healing.</p>
+          <p>The goal is never to impose beliefs — it is to walk alongside you in a way that aligns with your personal faith journey. Christian counseling is available upon request and woven in according to your preferences.</p>
+        </div>
+      </details>
+    </div>
+    <div class="ph mid" style="max-width:720px;margin:40px auto 0"><div class="phin"><span class="cam">📷</span><span>Photo</span><em>The playroom / sand tray corner — or Declan saying hello</em></div></div>
+    <div class="btnrow"><a class="btn" onclick="go('contact')">Ask which path fits</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ RATES ═══════════════ -->
+<section class="page" id="rates">
+  <header class="hero">
+    <div class="kicker">Rates &amp; Insurance</div>
+    <h1>Simple, honest pricing</h1>
+    <p class="sub">Payment is due at each session. Sessions and paperwork run through the Headway portal, and telehealth is available.</p>
+  </header>
+  <div class="wrap prose">
+    <h2>Insurance</h2>
+    <p>We accept several plans, including <b>Blue Cross Blue Shield, Aetna, Cigna, and Ascension</b>. (For play therapy with insurance, an extra billing code is sometimes needed and may add a small fee to your co-pay — just ask and we'll explain.)</p>
+
+    <h2>Private pay</h2>
+    <table class="fees">
+      <tr><th>Session</th><th>Length</th><th>Fee</th></tr>
+      <tr><td>Intake session</td><td>53 minutes</td><td><b>$165</b></td></tr>
+      <tr><td>Regular session</td><td>53 minutes</td><td><b>$150</b></td></tr>
+    </table>
+
+    <h2>Scholarship rates</h2>
+    <p>Counseling should be within reach. Based on yearly household income:</p>
+    <table class="fees">
+      <tr><th>Household income</th><th>Session (53 min)</th></tr>
+      <tr><td>Under $50,000</td><td><b>$100</b></td></tr>
+      <tr><td>$50,000 – $80,000</td><td><b>$125</b></td></tr>
+    </table>
+
+    <div class="callout"><b>Good to know:</b> please give 24 hours' notice for cancellations (late cancels and no-shows are charged in full) · if you're ill, switch to telehealth — stay home until symptom-free for 24 hours · paying out of pocket? You're entitled to a <span class="quiet" onclick="go('nosurprises')" style="cursor:pointer">Good Faith Estimate</span> of costs before you begin.</div>
+
+    <div class="btnrow"><a class="btn" onclick="go('contact')">Ask a question about fees</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="page" id="contact">
+  <header class="hero">
+    <div class="kicker">Contact</div>
+    <h1>Start the conversation</h1>
+    <p class="sub">A free consultation — no pressure, no obligation. Just a conversation about what you're carrying and whether we're the right fit.</p>
+  </header>
+  <div class="wrap prose">
+    <div class="contactgrid">
+      <div class="cbox"><div class="lbl">Call</div><div class="val"><a href="tel:14697590730">(469) 759‑0730</a></div><p>Returned same business day when possible. No texting — it protects your privacy.</p></div>
+      <div class="cbox"><div class="lbl">Email</div><div class="val"><a href="mailto:brittany@sacredolivecounseling.com">brittany@<br>sacredolivecounseling.com</a></div><p>Secure email, any time.</p></div>
+      <div class="cbox"><div class="lbl">Visit</div><div class="val">9983 Mineral Wells Hwy<br>Weatherford, TX 76088</div><p>Seven peaceful acres — horses, donkeys, pups, and cats included.</p></div>
+    </div>
+
+    <div class="ph mid"><div class="phin"><span class="cam">📷</span><span>Photo or map</span><em>The drive in — gate, trees, and a first glimpse of the pasture</em></div></div>
+
+    <p><b>When you arrive:</b> stay in your vehicle and Brittany will come get you. Children under 12 can't be left unattended, parents stay on-site during sessions — and please, no treats for the animals (they've asked; the answer is still no).</p>
+
+    <div class="crisis">
+      <h3>If you're in crisis right now</h3>
+      <p>Sacred Olive Counseling is not a crisis agency. In an emergency, call <b>911</b> or go to your nearest emergency room. You can also call <b>1‑800‑273‑TALK (8255)</b>.</p>
+      <p style="font-size:12.5px">Local mental health authorities: Parker, Hood, Erath, Johnson, Palo Pinto &amp; Somervell Counties — Pecan Valley Centers (1‑800‑772‑5987) · Tarrant — MHMR Tarrant (1‑800‑866‑2465) · Dallas — NTBHA (1‑866‑260‑8000) · Denton — Denton County MHMR (1‑800‑762‑0157) · Wise — Helen Farabee Centers (1‑800‑621‑8504) · Hill — Heart of Texas Region MHMR (1‑866‑752‑3451).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ POLICIES LANDING ═══════════════ -->
+<section class="page" id="policies">
+  <header class="hero">
+    <div class="kicker">Policies &amp; Forms</div>
+    <h1>The fine print, in plain sight</h1>
+    <p class="sub">Trust is built in the open. These are the notices and agreements that protect you.</p>
+  </header>
+  <div class="wrap">
+    <div class="acc" style="max-width:640px">
+      <details>
+        <summary><span class="plus">+</span><span class="t">Notice of Privacy Practices</span><span class="d">your health information &amp; your rights</span></summary>
+        <div class="body"><p>How your information may be used and disclosed, and every right you hold. We never market or sell personal information.</p><span class="go" onclick="go('privacy')">Read the full notice →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">No Surprises Act &amp; Good Faith Estimate</span><span class="d">billing transparency</span></summary>
+        <div class="body"><p>Your protections against unexpected bills, and every fee in plain view — before you ever sit down.</p><span class="go" onclick="go('nosurprises')">Read the full notice →</span></div>
+      </details>
+      <details>
+        <summary><span class="plus">+</span><span class="t">Informed Consent &amp; Service Agreement</span><span class="d">our practices, in full</span></summary>
+        <div class="body"><p>Our professional services, confidentiality and its limits, safety around the horses, and your relationship with your counselor.</p><span class="go" onclick="go('consent')">Read the full agreement →</span></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRIVACY PRACTICES ═══════════════ -->
+<section class="page" id="privacy">
+  <header class="hero">
+    <div class="kicker">Policies &amp; Forms</div>
+    <h1>Notice of Privacy Practices</h1>
+    <p class="sub">Sacred Olive Counseling, PLLC</p>
+  </header>
+  <div class="wrap legal">
+    <p class="caps">THIS NOTICE DESCRIBES HOW MEDICAL INFORMATION ABOUT YOU MAY BE USED AND DISCLOSED AND HOW YOU CAN GET ACCESS TO THIS INFORMATION. PLEASE REVIEW IT CAREFULLY.</p>
+    <p>Sacred Olive Counseling, PLLC (the "Practice") is committed to protecting your privacy. We never market or sell personal information. The Practice is required by federal law to maintain the privacy of Protected Health Information ("PHI"), which is information that identifies or could be used to identify you. The Practice is required to provide you with this Notice of Privacy Practices (this "Notice"), which explains the Practice's legal duties and privacy practices and your rights regarding PHI that we collect and maintain.</p>
+
+    <h2>Your Rights</h2>
+    <p>Your rights regarding PHI are explained below. To exercise these rights, please submit a written request to the Practice at the address noted below.</p>
+    <h3>To inspect and copy PHI</h3>
+    <ul>
+      <li>You can ask for an electronic or paper copy of PHI. The Practice may charge you a reasonable fee.</li>
+      <li>The Practice may deny your request if it believes the disclosure will endanger your life or another person's life. You may have a right to have this decision reviewed.</li>
+    </ul>
+    <h3>To amend PHI</h3>
+    <ul>
+      <li>You can ask to correct PHI you believe is incorrect or incomplete. The Practice may require you to make your request in writing and provide a reason for the request.</li>
+      <li>The Practice may deny your request. The Practice will send a written explanation for the denial and allow you to submit a written statement of disagreement.</li>
+    </ul>
+    <h3>To request confidential communications</h3>
+    <ul>
+      <li>You can ask the Practice to contact you in a specific way. The Practice will say "yes" to all reasonable requests.</li>
+    </ul>
+    <h3>To limit what is used or shared</h3>
+    <ul>
+      <li>You can ask the Practice not to use or share PHI for treatment, payment, or business operations. The Practice is not required to agree if it would affect your care.</li>
+      <li>If you pay for a service or health care item out-of-pocket in full, you can ask the Practice not to share PHI with your health insurer.</li>
+      <li>You can ask the Practice not to share your PHI with family members or friends by stating the specific restriction requested and to whom you want the restriction to apply.</li>
+    </ul>
+    <h3>To obtain a list of those with whom your PHI has been shared</h3>
+    <ul>
+      <li>You can ask for a list, called an accounting, of the times your health information has been shared. You can receive one accounting every 12 months at no charge, but you may be charged a reasonable fee if you ask for one more frequently.</li>
+    </ul>
+    <h3>To receive a copy of this Notice</h3>
+    <ul>
+      <li>You can ask for a paper copy of this Notice, even if you agreed to receive the Notice electronically.</li>
+    </ul>
+    <h3>To choose someone to act for you</h3>
+    <ul>
+      <li>If you have given someone medical power of attorney or if someone is your legal guardian, that person can exercise your rights.</li>
+    </ul>
+    <h3>To file a complaint if you feel your rights are violated</h3>
+    <ul>
+      <li>You can file a complaint by contacting the Practice using the following information: Sacred Olive Counseling, PLLC, 9983 Mineral Wells Highway, Weatherford, TX 76086, Brittany Briswalter, (469) 759‑0730.</li>
+      <li>You can file a complaint with the U.S. Department of Health and Human Services Office for Civil Rights by sending a letter to 200 Independence Avenue, S.W., Washington, D.C. 20201, calling 1‑877‑696‑6775, or visiting <a href="https://www.hhs.gov/ocr/privacy/hipaa/complaints/" target="_blank" rel="noopener">www.hhs.gov/ocr/privacy/hipaa/complaints/</a>.</li>
+      <li>The Practice will not retaliate against you for filing a complaint.</li>
+    </ul>
+    <h3>To opt out of receiving fundraising communications</h3>
+    <ul>
+      <li>The Practice may contact you for fundraising efforts, but you can ask not to be contacted again.</li>
+    </ul>
+
+    <h2>Our Uses and Disclosures</h2>
+    <h3>1. Routine uses and disclosures of PHI</h3>
+    <p>The Practice is permitted under federal law to use and disclose PHI, without your written authorization, for certain routine uses and disclosures, such as those made for treatment, payment, and the operation of our business. The Practice typically uses or shares your health information in the following ways:</p>
+    <ul>
+      <li><b>To treat you.</b> The Practice can use and share PHI with other professionals who are treating you. <em>Example: your primary care doctor asks about your mental health treatment.</em></li>
+      <li><b>To run the health care operations.</b> The Practice can use and share PHI to run the business, improve your care, and contact you. <em>Example: the Practice uses PHI to send you appointment reminders.</em></li>
+      <li><b>To bill for your services.</b> The Practice can use and share PHI to bill and get payment from health plans or other entities. <em>Example: the Practice gives PHI to your health insurance plan so it will pay for your services.</em></li>
+    </ul>
+    <h3>2. Uses and disclosures that may be made without your authorization or opportunity to object</h3>
+    <p>The Practice may use or disclose PHI without your authorization or an opportunity for you to object, including:</p>
+    <p><b>To help with public health and safety issues</b></p>
+    <ul>
+      <li><b>Public health:</b> to prevent the spread of disease, assist in product recalls, and report adverse reactions to medication.</li>
+      <li><b>Required by the Secretary of Health and Human Services:</b> we may be required to disclose your PHI to the Secretary of Health and Human Services to investigate or determine our compliance with the requirements of the final rule on Standards for Privacy of Individually Identifiable Health Information.</li>
+      <li><b>Health oversight:</b> for audits, investigations, and inspections by government agencies that oversee the health care system, government benefit programs, other government regulatory programs, and civil rights laws.</li>
+      <li><b>Serious threat to health or safety:</b> to prevent a serious and imminent threat.</li>
+      <li><b>Abuse or neglect:</b> to report abuse, neglect, or domestic violence.</li>
+    </ul>
+    <p><b>To comply with law, law enforcement, or other government requests</b></p>
+    <ul>
+      <li><b>Required by law:</b> if required by federal, state or local law.</li>
+      <li><b>Judicial and administrative proceedings:</b> to respond to a court order, subpoena, or discovery request.</li>
+      <li><b>Law enforcement:</b> for law enforcement purposes, to locate and identify you or disclose information about a victim of a crime.</li>
+      <li><b>Specialized government functions:</b> for military or national security concerns, including intelligence, protective services for heads of state, or your security clearance.</li>
+      <li><b>National security and intelligence activities:</b> for intelligence, counterintelligence, protection of the President, other authorized persons or foreign heads of state, for purposes of determining your own security clearance, and other national security activities authorized by law.</li>
+      <li><b>Workers' compensation:</b> to comply with workers' compensation laws or support claims.</li>
+    </ul>
+    <p><b>To comply with other requests</b></p>
+    <ul>
+      <li><b>Coroners and funeral directors:</b> to perform their legally authorized duties.</li>
+      <li><b>Organ donation:</b> for organ donation or transplantation.</li>
+      <li><b>Research:</b> for research that has been approved by an institutional review board.</li>
+      <li><b>Inmates:</b> if the Practice created or received your PHI in the course of providing care.</li>
+      <li><b>Business associates:</b> to organizations that perform functions, activities or services on our behalf.</li>
+    </ul>
+    <h3>3. Uses and disclosures that may be made with your authorization or opportunity to object</h3>
+    <p>Unless you object, the Practice may disclose PHI to your family, friends, or others if PHI directly relates to that person's involvement in your care, or if it is in your best interest because you are unable to state your preference.</p>
+    <h3>4. Uses and disclosures based upon your written authorization</h3>
+    <p>The Practice must obtain your written authorization to use and/or disclose PHI for the following purposes: marketing, sale of PHI, and psychotherapy notes. You may revoke your authorization at any time by contacting the Practice in writing, using the information above. The Practice will not use or share PHI other than as described in this Notice unless you give your permission in writing.</p>
+
+    <h2>Our Responsibilities</h2>
+    <ul>
+      <li>The Practice is required by law to maintain the privacy and security of PHI.</li>
+      <li>The Practice is required to abide by the terms of this Notice currently in effect. Where more stringent state or federal law governs PHI, the Practice will abide by the more stringent law.</li>
+      <li>The Practice reserves the right to amend this Notice. All changes are applicable to PHI collected and maintained by the Practice. Should the Practice make changes, you may obtain a revised Notice by requesting a copy from the Practice, using the information above.</li>
+      <li>The Practice will inform you if PHI is compromised in a breach.</li>
+    </ul>
+    <div class="btnrow"><a class="btn" onclick="go('policies')">← Back to Policies &amp; Forms</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ NO SURPRISES ═══════════════ -->
+<section class="page" id="nosurprises">
+  <header class="hero">
+    <div class="kicker">Policies &amp; Forms</div>
+    <h1>No Surprises Act &amp;<br>Good Faith Estimate</h1>
+    <p class="sub">Sacred Olive Counseling, PLLC</p>
+  </header>
+  <div class="wrap legal">
+    <p>We are required by law to provide you with this information. This document describes your protections against unexpected medical bills. It is for those whose insurance we do not accept or for those who choose to pay out-of-pocket. It also asks if you'd like to give up your insurance benefits and protections and pay more for out-of-network care.</p>
+    <p class="caps">IMPORTANT: You aren't required to sign this form and shouldn't sign it if you didn't have a choice of health care provider before scheduling care. You can choose to get care from a provider or facility in your health plan's network, which may cost you less. If you'd like assistance with this document, ask your provider. Take a picture and/or keep a copy of this form for your records.</p>
+    <p>You're getting this notice because this provider or facility isn't in your health plan's network and is considered out-of-network. This means the provider or facility doesn't have an agreement with your plan to provide services. Getting care from this provider or facility will likely cost you more. If your plan covers the item or service you're getting, federal law protects you from higher bills when:</p>
+    <ul>
+      <li>You're getting emergency care from an out-of-network provider or facility, or</li>
+      <li>An out-of-network provider is treating you at an in-network hospital or ambulatory surgical center without getting your consent to receive a higher bill.</li>
+    </ul>
+    <p>Ask your health care provider or patient advocate if you're not sure if these protections apply to you. If you sign this form, be aware that you may pay more because:</p>
+    <ul>
+      <li>You're giving up your legal protections from higher bills.</li>
+      <li>You may owe the full costs billed for the items and services you get.</li>
+      <li>Your health plan might not count any of the amount you pay towards your deductible and out-of-pocket limit. Contact your health plan for more information.</li>
+    </ul>
+    <p>Before deciding whether to sign this form, you can contact your health plan to find an in-network provider or facility. If there isn't one, you can also ask your health plan if they can work out an agreement with this provider or facility (or another one) to lower your costs.</p>
+
+    <h2>Good Faith Estimate for Mental Health Services</h2>
+    <p>Fees to be expected for each session/service. Please be aware that fees are not always charged on the day of the session due to unexpected circumstances. Please keep your own tally of what is owed and be prepared for the amounts owed to remain in your account until charged.</p>
+    <p>These fees are as follows — Independently Licensed Professional Counselors (LPCs):</p>
+    <table class="fees">
+      <tr><th>Service</th><th>Fee</th></tr>
+      <tr><td>Intake session (50 minutes)</td><td><b>$165</b></td></tr>
+      <tr><td>Regular session (50 minutes)</td><td><b>$150</b></td></tr>
+    </table>
+    <p>Total fee if a client chose to see an LPC counselor weekly for 52 weeks (one year): $165 intake session, plus $150 × 51 weekly sessions = <b>$7,815</b>.</p>
+    <p>Every client's needs are different: some clients see a counselor less often, some for a shorter length of time, some more. Your needs are individual, and you are part of that decision.</p>
+    <p>Sacred Olive Counseling, PLLC · 9983 Mineral Wells Highway, Weatherford TX 76088 · (469) 759‑0730</p>
+
+    <h2>Information on Diagnosis Codes</h2>
+    <p>The Good Faith Estimate law asks providers to diagnose clients before they are seen. However, until we have met with you, it is commonly not seen as ethical to give a diagnosis, and so we are providing some options below. As the list of actual possible diagnosis options is quite expansive, we would also like to provide the link to the Diagnostic and Statistical Manual of Mental Disorders (DSM‑5) for your review: <a href="https://dsm.psychiatryonline.org/doi/book/10.1176/appi.books.9780890425596" target="_blank" rel="noopener">dsm.psychiatryonline.org</a>.</p>
+    <p><b>Commonly used diagnosis codes:</b></p>
+    <ul>
+      <li>F41.1 – Generalized anxiety disorder</li>
+      <li>F41.9 – Anxiety disorder, unspecified</li>
+      <li>F41.0 – Panic disorder without agoraphobia</li>
+      <li>F42.2 – Mixed obsessional thoughts and acts</li>
+      <li>F43 – Adjustment disorders</li>
+      <li>Z63.0 – Problems in relationship with spouse or partner</li>
+      <li>F43.12 – Post-traumatic stress disorder, chronic</li>
+      <li>F43.10 – Post-traumatic stress disorder, unspecified</li>
+      <li>F34.1 – Dysthymic disorder</li>
+      <li>F33 – Major depressive disorders</li>
+      <li>F90.2 – Attention-deficit hyperactivity disorder, combined type</li>
+      <li>F90.0 – Attention-deficit hyperactivity disorder, predominantly inattentive type</li>
+      <li>F60.9 – Personality disorder, unspecified</li>
+      <li>F84.0 – Childhood autism</li>
+    </ul>
+    <p><em>If you have any questions about a diagnosis, please speak with your counselor.</em></p>
+    <div class="btnrow"><a class="btn" onclick="go('policies')">← Back to Policies &amp; Forms</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ INFORMED CONSENT ═══════════════ -->
+<section class="page" id="consent">
+  <header class="hero">
+    <div class="kicker">Policies &amp; Forms</div>
+    <h1>Informed Consent &amp;<br>Service Agreement</h1>
+    <p class="sub">Sacred Olive Counseling, PLLC</p>
+  </header>
+  <div class="wrap legal">
+    <p>Sacred Olive Counseling, PLLC is composed of Licensed Professional Counselors who possess advanced degrees and specialty certifications. The counseling team adheres to Christian values and conservative, biblical worldviews. While these beliefs inform our practice, we are committed to respecting all perspectives and providing a safe, non-judgmental environment for every client. This document contains important information about our professional services, business practices, and your relationship with your counselor. Please read it carefully. When you sign this agreement, it constitutes a binding agreement between you and Sacred Olive Counseling, PLLC.</p>
+
+    <h2>Counselor Qualifications — Brittany Briswalter</h2>
+    <p>Your counselor holds a Master of Science in Rehabilitation Counseling from the University of North Texas. She is a Licensed Professional Counselor (License #87345). Your counselor has received training in play therapy, vocational training, animal-assisted and equine-assisted therapies. She also has training in expressive arts in therapy and trauma-informed care. Your counselor's license can be verified at <a href="https://www.bhec.texas.gov/verify-a-license/index.html" target="_blank" rel="noopener">bhec.texas.gov/verify-a-license</a>.</p>
+
+    <h2>Counseling Approaches</h2>
+    <p>Our counselors employ a variety of therapeutic methods, including Cognitive Behavioral Therapy (CBT), Trauma Informed Counseling, play therapy, AutPlay Therapy, Couple's Counseling, equine-assisted counseling, expressive arts therapy, family therapy, and Christian counseling upon request. Referrals are provided for specialized needs, such as addiction or schizophrenia. <b>Faith-based counseling:</b> Christian counseling is available upon request and may be integrated into sessions according to the client's preferences.</p>
+
+    <h2>Equine Assisted Counseling Model</h2>
+    <p>Equine‑Assisted Counseling (EAC) is designed to support your mental‑health goals through intentional, therapeutic interaction with horses. Our work together will focus on your clinical goals rather than horsemanship skills.</p>
+    <p>Research shows that being around animals can reduce stress and increase the body's natural calming responses. Many clients find that the presence of a horse helps them feel more at ease during the counseling process. Because horses are highly attuned to their environment — including us — their responses can offer meaningful feedback that supports insight into your thoughts, emotions, and behavior patterns.</p>
+    <p>EAC is experiential, which means sessions may involve less talking than traditional therapy, or just as much, depending on your needs. This flexibility makes it a helpful option for individuals who prefer hands‑on engagement as well as those who process verbally.</p>
+    <p>At times, the work may feel challenging. Interacting with a horse can bring up moments of frustration or discouragement, especially when things don't go as planned. These experiences are a natural part of the therapeutic process. As you move through them, we'll explore what they reveal and how the skills you develop can support a healthier, more fulfilling life outside of session.</p>
+
+    <h2>Potential Risks Associated with EAC</h2>
+    <p>Equines are large, powerful animals, and — because they are prey animals — their natural instincts include fleeing, kicking, striking, or biting when startled. They also have lateral vision, which means they cannot see directly in front of or behind themselves. These characteristics can sometimes lead to sudden or unpredictable reactions. Because of this, interacting with horses always carries an inherent risk of injury or, in rare cases, death.</p>
+    <p>Your safety is our highest priority, and we take every reasonable precaution. Even so, accidents can occur when working around equines or participating in equine‑assisted activities. These accidents may result in injury, harm, permanent disability, or death. By participating, you acknowledge these inherent risks.</p>
+    <p>During counseling sessions, you understand and agree to the following:</p>
+    <ul>
+      <li><b>For clients under 18:</b> you will wear closed‑toe boots or shoes in good condition that provide adequate foot protection. Open‑toed shoes, sandals, and steel‑toed footwear are not permitted.</li>
+      <li><b>For clients 18 and older:</b> closed‑toe boots or shoes in good condition are strongly recommended. If you choose not to follow this recommendation, you assume all associated risks.</li>
+      <li><b>Protective helmets:</b> a safety helmet is recommended for all unmounted (ground‑based) equine activities. If you choose not to wear one, you assume all associated risks.</li>
+      <li><b>Steel‑toed shoes:</b> these are not allowed, as they may increase the risk of injury to you if a horse steps on your foot and may also cause discomfort or injury to the horse, potentially leading to an unsafe reaction.</li>
+    </ul>
+
+    <h2>Potential Risks Associated with Counseling and Psychotherapy</h2>
+    <p>You are welcome to talk with your counselor at any time about the potential benefits or challenges of beginning, continuing, or ending counseling. While we expect counseling to be helpful, no specific outcomes can be guaranteed. Therapy is a personal process that may lead to meaningful shifts in how you see yourself, your relationships, and your life. At times, this exploration may feel uncomfortable or bring up difficult emotions, but these experiences are often part of the healing process. Some changes may be unexpected, such as shifts in significant relationships; for example, in couple counseling, there is always a possibility that the relationship may not continue. Your counselor will work collaboratively with you to support the best possible outcomes.</p>
+    <p>In Equine‑Assisted Counseling, you will engage with horses through a guided discovery process. The relationship you build with the equine(s) can support insight, emotional growth, and progress toward your treatment goals. Your counselor may offer suggestions when clinically appropriate, but will not provide personal advice; our role is to help you develop your own solutions and strengthen your internal resources.</p>
+    <p>Although we cannot promise that therapy will resolve every concern, many clients experience meaningful improvement in symptoms, functioning, and overall well‑being. Counseling can be challenging at times, much like healing a physical injury — it requires time, consistency, and the development of new emotional and behavioral skills. If anything in the process needs to be adjusted, your counselor will discuss it with you.</p>
+    <p>Because sessions take place outdoors at an equine facility, privacy may be more limited than in a traditional office setting. Conversations may occasionally be overheard by individuals not involved in the session, which may affect the level of privileged communication.</p>
+    <p>You understand and agree that:</p>
+    <ul>
+      <li>Consistent attendance is essential for receiving the full benefit of counseling.</li>
+      <li>You may choose to end counseling at any time, but you agree to inform your counselor before your final session. If your counselor believes another provider may better meet your needs, appropriate referrals will be offered.</li>
+      <li>You will not attend sessions under the influence of alcohol or illicit drugs, and you will not bring any dangerous weapons to the premises.</li>
+    </ul>
+
+    <h2>Inclement Weather</h2>
+    <p>Your counselor will make all attempts to hold sessions even in the case of inclement weather. We do not cancel sessions for inclement weather with the exception of dangerous weather warnings as designated by the National Weather Service such as tornadoes, ice, or flooding. In other cases, your counselor may hold the session indoors without horses. If your counselor plans to cancel the session due to weather, your counselor will notify you.</p>
+
+    <h2>Confidentiality</h2>
+    <p>Sacred Olive Counseling, PLLC respects your right to privacy and works to ensure your information is kept confidential. Your counselor will not disclose your personal information without a signed release by you — unless required by law. To protect your safety and the safety of others, there are a few exceptions to confidentiality:</p>
+    <ul>
+      <li>If your counselor believes that you are at imminent risk of harming yourself or others, they may contact law enforcement or other crisis services.</li>
+      <li>If your counselor has reason to believe a minor, elderly person, or disabled person is a victim of abuse or neglect, they are required by law to contact the appropriate authorities.</li>
+      <li>If you report sexual exploitation by another mental health provider, your counselor is required to report this information to the appropriate licensing board.</li>
+      <li>If client records are subpoenaed by a judge, your counselor is required to submit them.</li>
+    </ul>
+    <p><b>Professional consultations:</b> counselors may consult with one another regarding client care and best practices to ensure the highest quality of service.</p>
+
+    <h2>Benefits and Risks of Counseling</h2>
+    <p>Counseling may offer benefits such as problem resolution, emotional relief, improved relationships, and the development of life skills. However, clients may experience discomfort when addressing difficult issues, encounter uncertain outcomes, or notice changes in relationships. Clients retain the right to discontinue counseling at any time.</p>
+
+    <h2>Communication and Emergencies</h2>
+    <p>Sacred Olive Counseling, PLLC is not a crisis agency. In the event of an emergency, clients should contact a crisis agency or dial 911. If you are experiencing a crisis or mental health emergency, please find your county below for the number of your local mental health authority. You may also call 1‑800‑273‑TALK. If you are able to safely transport yourself, go to the nearest hospital emergency room for assistance.</p>
+    <ul>
+      <li>Dallas County: North Texas Behavioral Health Authority (1‑866‑260‑8000)</li>
+      <li>Denton County: Denton County MHMR Center (1‑800‑762‑0157)</li>
+      <li>Erath County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Hill County: Heart of Texas Region MHMR (1‑866‑752‑3451)</li>
+      <li>Hood County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Johnson County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Palo Pinto County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Parker County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Tarrant County: MHMR Tarrant (1‑800‑866‑2465)</li>
+      <li>Somervell County: Pecan Valley Centers (1‑800‑772‑5987)</li>
+      <li>Wise County: Helen Farabee Centers (1‑800‑621‑8504)</li>
+    </ul>
+    <p>Communication is preferred via phone calls and secure emails; texting is not permitted due to HIPAA regulations. Please also note that your counselor is most often not immediately available by telephone. The office number is (469) 759‑0730. It may be answered by voicemail that your counselor will monitor from time to time throughout the day. Although someone is typically in the office during normal business hours, your counselor will not take calls when with a client. A reasonable effort will be made to return any call made during normal business hours on the same day it is received, weekends and holidays excepted. Messages left after hours or on weekends or holidays will normally be returned the next business day. If you are difficult to reach, please inform your counselor of times when you will be available. Be aware that there may be times when we are unable to receive or respond to messages, such as when out of cellular range or out of town.</p>
+
+    <h2>Child Therapy Process</h2>
+    <p>The child therapy process consists of the following steps:</p>
+    <ul>
+      <li>Parent intake during the first session.</li>
+      <li>Child assessment and rapport building during sessions 2 through 6.</li>
+      <li>Parent meeting to discuss recommendations in session 7.</li>
+      <li>Implementation of the treatment plan and regular parent consultations every 6–8 weeks.</li>
+      <li>Termination of therapy after goals are met, including three closure sessions.</li>
+    </ul>
+
+    <h2>Divorce and Custody Orders</h2>
+    <p>Clients must provide signed custody orders prior to the commencement of sessions. The practice does not conduct custody evaluations or accept high-conflict family cases; referrals will be made as necessary. Therapy cannot begin until any active divorce or custody disputes are resolved.</p>
+
+    <h2>Court and Legal Matters</h2>
+    <p>The legal process is such that your counselor or Sacred Olive Counseling, PLLC may be compelled to reveal information about you that could affect you negatively or undermine your relationship with your counselor. Because the client-counselor relationship is built on trust with the foundation of that trust being confidentiality, it is often damaging to the therapeutic relationship for your counselor to be asked to present records and to testify in court or deposition. Sacred Olive Counseling, PLLC counselors are not trained as expert witnesses and do not provide testimonial services. Sacred Olive Counseling, PLLC counselors do not: perform court evaluations; conduct court-related or forensic evaluations; or appear in court on behalf of individuals, children or adults. Should a Sacred Olive Counseling, PLLC counselor be subpoenaed as a factual case witness or involved in court-related processes, Sacred Olive Counseling, PLLC requires a retainer fee of $1,500 with a charge of $200 per hour for case preparation, phone calls, travel, witness time, depositions, time required to give testimony, court appearances, etc. In addition, if client sessions are scheduled in order to attend any related meetings or court dates which are subsequently canceled, there will be a fee of $125 for each client session that was canceled and unable to be rescheduled. If issued a subpoena, the subpoena will be turned over directly to an attorney and you will be responsible for all attorney fees and costs incurred as a result of the legal action.</p>
+
+    <h2>Waiting Room Policy</h2>
+    <p>Please remain in your vehicle and your counselor will come get you at the beginning of each session. Children under the age of 12 must not be left unattended on the property. Parents are required to remain on-site during sessions. Please do not bring any treats to feed the animals. There are cows, horses, donkeys, dogs and cats on this property.</p>
+
+    <h2>Headway and Telehealth</h2>
+    <p>All sessions and paperwork are managed through the Headway Portal. Telehealth sessions are available for clients who require remote access.</p>
+
+    <h2>Social Media &amp; Record Keeping</h2>
+    <p>Counselors are prohibited from interacting with clients on social media platforms. Any published content is not intended as a solicitation for reviews. Client records are securely stored electronically. If a counselor becomes incapacitated, designated staff will manage the records.</p>
+
+    <h2>Session Rates and Payment</h2>
+    <ul>
+      <li>Intake session fee is $165 for 53 minutes.</li>
+      <li>Regular sessions are $150 for 53 minutes.</li>
+      <li>Payment is due at each session.</li>
+      <li>A valid card must be kept on file.</li>
+    </ul>
+    <p>Scholarship opportunities are based on yearly financial income: $50K or less may qualify for $100 for 53 minutes; $50K to $80K may qualify for $125 for 53 minutes.</p>
+    <p>If you use insurance to pay for play therapy sessions, sometimes an extra billing code is needed. This may mean a small additional fee is added to your usual co-pay. If you have any questions or concerns about this, please talk with your counselor — they are happy to explain how it works.</p>
+
+    <h2>Attendance Policies</h2>
+    <p>Clients must notify their counselor if they will arrive late; arrivals more than 15 minutes late may result in cancellation and a fee. The full session fee will be charged for late cancellations and no-shows unless notification is provided at least 24 hours in advance. Two consecutive no-shows will result in inactive status and cancellation of future appointments.</p>
+
+    <h2>Illness Policy</h2>
+    <p>Clients should not attend in-person sessions when ill and must be symptom-free for at least 24 hours before returning. Telehealth sessions are available if illness prevents in-person attendance. If a client attends while ill, the session will end early, and the full fee will be charged.</p>
+
+    <h2>Record Requests</h2>
+    <p>Clients may request their records by contacting their counselor. Applicable fees and a release form are required for record requests.</p>
+
+    <h2>Feedback</h2>
+    <p>Clients are encouraged to communicate compliments and complaints directly to their counselor. We will do everything we can to make sure you are treated fairly and have a good experience with us. Unresolved complaints may be filed with the Texas Behavioral Health Executive Council: Attn: Enforcement Division, 1801 Congress Ave Suite 7.300, Austin, TX 78701 (Enforcement@bhec.texas.gov).</p>
+    <p>The Texas Behavioral Health Executive Council investigates and prosecutes professional misconduct committed by marriage and family therapists, professional counselors, psychologists, psychological associates, social workers, and licensed specialists in school psychology. Although not every complaint against or dispute with a licensee involves professional misconduct, the Executive Council will provide you with information about how to file a complaint. Please call 1‑800‑821‑3205 for more information.</p>
+
+    <h2>Texas Law</h2>
+    <p>This Informed Consent and Service Agreement shall be governed and interpreted in accordance with the laws of the State of Texas. If any one or more of the provisions contained in this Informed Consent and Service Agreement is held to be invalid, the invalidity of such clause or provision shall not otherwise affect the remaining provisions of this Informed Consent and Service Agreement, which shall otherwise continue to be enforceable.</p>
+
+    <h2>Consent to Treatment</h2>
+    <p>You agree to receive (or agree for the minor for whom you have legal responsibility to receive) mental health assessment, care, treatment or services, and authorize your counselor to provide such assessment, care, treatment, or services as are considered necessary and advisable.</p>
+
+    <h2>Entire Agreement</h2>
+    <p>This Informed Consent and Service Agreement together with attachments hereto is the entire agreement between the parties. It replaces and supersedes any prior written or oral agreements between the parties. Modifications and amendments to this agreement shall be enforceable only if they are in writing and are signed by the parties.</p>
+    <p>By signing this Informed Consent and Service Agreement, you acknowledge receipt of a copy of the Notice of Privacy Practices. You, the undersigned client (or Legal Guardian), acknowledge that you have read, understand, and agree to be bound by all the terms, conditions, and responsibilities contained in this Informed Consent and Service Agreement in its entirety, including all attachments hereto. You affirm that everything in this Informed Consent and Service Agreement that was not clear to you has been explained. You also acknowledge that you understand the risks of counseling and agree to assume such risks. You are signing this Informed Consent and Service Agreement voluntarily. If the client is a minor, by signing this Informed Consent and Service Agreement, you warrant and represent that you have the legal authority to execute this agreement on behalf of the minor, and that you have provided all applicable Court Orders, Custody Agreements, or similar documents.</p>
+    <div class="btnrow"><a class="btn" onclick="go('policies')">← Back to Policies &amp; Forms</a></div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="mission">"We believe healing happens through relationships — within families, within oneself, and within the natural world — and we are committed to walking alongside each person with warmth, respect, and clinical excellence."</div>
+  <div class="fine">Sacred Olive Counseling, PLLC · 9983 Mineral Wells Highway, Weatherford, TX 76088 · (469) 759‑0730<br>
+  Brittany Briswalter, MS, LPC · Texas License #87345 · <a onclick="go('policies')">Policies &amp; Forms</a></div>
+</footer>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  var el=document.getElementById(id); if(el){el.classList.add('show');}
+  document.querySelectorAll('.navlinks a').forEach(a=>{
+    var t=a.getAttribute('data-p');
+    var map={privacy:'policies',nosurprises:'policies',consent:'policies'};
+    a.classList.toggle('on', t===id || t===(map[id]||''));
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
